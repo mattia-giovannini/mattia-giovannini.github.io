@@ -214,6 +214,7 @@ function App() {
               {projects.map((project, index) => (
                 <motion.div
                   key={project.path}
+                  className="h-full"
                   initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-60px' }}
@@ -224,12 +225,12 @@ function App() {
                       href={project.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="block border border-[var(--line)] bg-[var(--panel)] p-5 transition hover:border-[var(--amber)]"
+                      className="flex h-full flex-col border border-[var(--line)] bg-[var(--panel)] p-5 transition hover:border-[var(--amber)]"
                     >
                       <ProjectCardBody project={project} />
                     </a>
                   ) : (
-                    <div className="block border border-[var(--line)] bg-[var(--panel)] p-5">
+                    <div className="flex h-full flex-col border border-[var(--line)] bg-[var(--panel)] p-5">
                       <ProjectCardBody project={project} />
                     </div>
                   )}
@@ -365,7 +366,7 @@ function ProjectCardBody({ project }: { project: (typeof projects)[number] }) {
         {project.href && <span className="ml-1 text-[var(--dim)]">↗</span>}
       </p>
       <p className="mt-3 font-sans text-[0.92rem] leading-6 text-[var(--sub)]">{project.description}</p>
-      <div className="mt-4 flex flex-wrap gap-x-3 gap-y-1 text-xs">
+      <div className="mt-auto flex flex-wrap gap-x-3 gap-y-1 pt-4 text-xs">
         {project.tags.map((tag) => (
           <span key={tag} className="text-[var(--sub)]">
             <span className="text-[var(--dim)]">#</span>{tag}
