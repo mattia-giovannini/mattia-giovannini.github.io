@@ -47,8 +47,9 @@ const projects = [
     path: 'k8s-smart-placement/',
     flag: '--projectwork',
     description:
-      'Custom Kubernetes scheduler that places each pod on the lowest-latency node with enough free resources, measuring node latency live and explaining every decision through events. Now evolving towards skill placement and replacement on mobile humanoid nodes. Project work for Enterprise Platforms and DevOps M.',
-    tags: ['kubernetes', 'python', 'scheduling', 'devops'],
+      'Choosing which variant of each skill a small Kubernetes node on a humanoid robot should run at the next workstation, and swapping it fast. First replacement timings measured on kind; best-fit selection in progress. Project work for Enterprise Platforms and DevOps M.',
+    tags: ['kubernetes', 'go', 'scheduling', 'devops'],
+    href: '/k8s-smart-placement/',
   },
   {
     path: 'home-lab/',
