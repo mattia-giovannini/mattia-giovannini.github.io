@@ -107,8 +107,8 @@ footer h2{font-size:clamp(27px,3.2vw,38px)}
 <nav aria-label="Sections"><a href="#method">How it works</a><a href="#scores">The scores</a><a href="#luck">Luck or skill</a><a href="#holds">What holds</a><a href="#log">All 23 experiments</a></nav>
 <div class="top"><div>
 <h1>Can where a child looks tell us about autism?</h1>
-<p>A little. From eye movements alone, a computer model sorts 99 children into the right one of two groups, autistic or not, about three times in four.</p>
-<p>Twenty-three experiments tried to do better. None showed a gain we can trust, and the reason why is the most useful finding.</p>
+<p>We cannot say yet. A computer model fed with eye-tracking recordings sorts 99 children into the right one of two groups, autistic or not, about three times in four.</p>
+<p>Twenty-three experiments tried to do better. None showed a gain we can trust. And <a href="#missing">a check on missing recordings</a> does about as well without looking at gaze at all.</p>
 <p style="font-size:16px">By Mattia Giovannini</p>
 </div>
 <svg id="scene" viewBox="0 0 1200 800" role="img" aria-label="A drawing with a made-up gaze path over it: circles where the eye rests, lines where it jumps"></svg>
@@ -129,8 +129,8 @@ footer h2{font-size:clamp(27px,3.2vw,38px)}
 
 <section style="padding-top:0"><div class="in two">
 <div><h2>Autistic children rested their eyes fewer times, and more briefly</h2>
-<p>This is the difference the model leans on. It is a difference between groups: the two overlap a great deal, so it says little about any one child.</p>
-<p class="note">Medians over every child and stimulus, with rests found at 250 px. We have not yet checked how much age, sex or recording quality contribute.</p></div>
+<p>This is a difference between groups in the recordings we have. The two overlap a great deal, so it says little about any one child.</p>
+<p class="note">Medians over every child and stimulus, with rests found at 250 px. We have not yet checked how much age, sex, recording quality or missing recordings contribute.</p></div>
 <div class="eyes" id="eyes"></div>
 </div></section>
 
@@ -159,7 +159,20 @@ footer h2{font-size:clamp(27px,3.2vw,38px)}
 <p id="fly" aria-live="polite"></p></div>
 </div></section>
 
-<section id="holds"><div class="in">
+<section id="missing"><div class="in">
+<h2>Missing recordings may explain part of the score</h2>
+<p>Not every child has a recording for all 44 stimuli, and the gaps are far more common among the autistic children.</p>
+<div class="two" style="margin-top:28px">
+<div><h3>13 of 49 autistic children have all 44</h3><svg class="dots" id="m1" role="img" aria-label="13 of 49 filled"></svg></div>
+<div><h3>42 of 50 other children have all 44</h3><svg class="dots" id="m2" role="img" aria-label="42 of 50 filled"></svg></div>
+</div>
+<div class="two" style="margin-top:14px">
+<p>So a rule that never looks at gaze, “any recording missing means autistic”, is right for 79% of these children. That is as good as our models. We noticed the rule on the same children, so its score is flattering too.</p>
+<p>The models never see a gap directly: each one is filled with a neutral or typical value. They could still pick up on those values. We have not shown that they do, and we do not yet know why the recordings are missing.</p>
+</div>
+</div></section>
+
+<section id="holds" style="padding-top:0"><div class="in">
 <h2>What holds, and what does not</h2>
 <div class="two" style="margin-top:28px">
 <div><h3>34 of 49 autistic children recognised</h3><svg class="dots" id="d1" role="img" aria-label="34 of 49 filled"></svg></div>
@@ -167,12 +180,12 @@ footer h2{font-size:clamp(27px,3.2vw,38px)}
 </div>
 <p class="note">Totals for the short-list model, the most stable of the fair tests. Dots are counts, not individual children in any order.</p>
 <dl>
-<div><dt>Gaze carries a real signal</dt><dd>The short-list model scores 76%, with an interval of 67% to 84%. That is well above the 51% you get from guessing.</dd></div>
+<div><dt>There is a signal, but it may not all be gaze</dt><dd>The short-list model scores 76%, with an interval of 67% to 84%, well above the 51% you get from guessing. Until we account for the missing recordings, we cannot say how much of that comes from where children look.</dd></div>
 <div><dt>Our estimate is 74% to 77%</dt><dd>This is where the careful tests land. It is not entirely free of hindsight: the short list was drawn up after earlier experiments on the same children.</dd></div>
 <div><dt>No proven gain over the original model</dt><dd>The original scored 74%. In the full fair test the new model matched it, with a difference of 0.1 points and an interval from −7.3 to +7.3.</dd></div>
 <div><dt>The 80% scores are not the result</dt><dd>They come from settings chosen by looking at the same children. New random seeds do not fix that. Only new children can.</dd></div>
 <div><dt>This is not a diagnostic tool</dt><dd>It would miss about three autistic children in ten and flag about two in ten of the others. Diagnosis belongs to clinicians.</dd></div>
-<div><dt>The next step is more children</dt><dd>These 99 have been used for 23 experiments. Another round of tuning on them would teach us little; an independent group would settle the question.</dd></div>
+<div><dt>Next: the gaps, then more children</dt><dd>First we need to know why recordings are missing, and how the models do when the gaps cannot help them. Beyond that, these 99 have been used for 23 experiments. Another round of tuning on them would teach us little; an independent group would settle the question.</dd></div>
 </dl></div></section>
 
 <section id="log" style="padding-top:0"><div class="in">
@@ -181,7 +194,7 @@ footer h2{font-size:clamp(27px,3.2vw,38px)}
 
 <footer class="sun"><div class="in two">
 <div><h2>What this page leaves out, on purpose</h2><p>The participants are children. Everything here is a group total or average. There are no individual scores, recordings or codes, and the gaze path at the top belongs to nobody.</p></div>
-<div><h3>Method in brief</h3><p>Rests are found with the I-DT algorithm (Salvucci and Goldberg, 2000), minimum 80 ms. Per-stimulus nearest-neighbour models feed a gradient-boosting classifier together with the 20 or 50 rest features that best separate the training children. Testing is leave-one-child-out, averaged over 10 random seeds, or 30 for the 1,152-setting search.</p></div>
+<div><h3>Method in brief</h3><p>Rests are found with the I-DT algorithm (Salvucci and Goldberg, 2000), minimum 80 ms. Per-stimulus nearest-neighbour models feed a gradient-boosting classifier, with gaps filled by 0.5 or by the median, together with the 20 or 50 rest features that best separate the training children. Testing is leave-one-child-out, averaged over 10 random seeds, or 30 for the 1,152-setting search.</p></div>
 <div><h3>Who did this</h3><p>Research by Mattia Giovannini. The first part, up to the thesis, was supervised by Prof. Gilles Venturini, Université de Tours. The later experiments were not part of that supervision.</p><p><a href="https://mattia-giovannini.github.io/">More work by Mattia Giovannini</a></p></div>
 </div></footer>
 
@@ -273,6 +286,6 @@ $('many').oninput=flip;$('flip').onclick=()=>{seed++;flip()};flip();
 const ro=new ResizeObserver(hist);ro.observe($('hist'));
 /* ---------- counts ---------- */
 const dots=(id,n,k)=>{$(id).setAttribute('viewBox','0 0 520 160');$(id).innerHTML=Array.from({length:n},(_,i)=>`<circle cx="${i%17*30+17}" cy="${(i/17|0)*48+28}" r="11" fill="${i<k?B:'none'}" stroke="${B}" stroke-width="3"/>`).join('')};
-dots('d1',49,34);dots('d2',50,41);
+dots('d1',49,34);dots('d2',50,41);dots('m1',49,13);dots('m2',50,42);
 $('lg').innerHTML=['A faster version of the original model cost two correct answers in one run.','Changing only the random seed moved the score by 9 points.','Tuning the final classifier did not help.','Describing rests instead of raw points came close, at a fraction of the computing time.','Adjusting how rests are found recovered a little.','The faster version turned out as good as the original. The earlier gap was noise.','Choosing features while seeing the test child added 2 to 3 points that were not real.','The thesis defined no regions such as eyes or mouth to compare against.','A new setting for rests reached 77%, chosen on the same children.','More trees made results slightly steadier, not better.','Filtering the point-based features did not help.','A promising setting vanished when checked with new seeds.','Switching to gradient boosting made the two kinds of feature work together.','Tuning it gave the 80% that looked like a breakthrough.','Treating the child as the unit made the margins about five times wider.','A small leak between the two stages was measured. It did not explain the gains.','Choosing every setting fairly dropped the score to 64%.','Two other ways to tune the first stage reached 71% and 75%.','Tuning it by single gaze points worked best, at 77% with the other settings fixed.','The full fair test with that rule gave 74%, the same as the original.','540 repeated selections showed 2 to 4 points of spread from the choice alone.','Copying the thesis rule exactly gave 76%, and did not explain its luckiest settings.','A wide search fell to 62%. A short list held at 76%.'].map(t=>`<li>${t}</li>`).join('');
 }</script></body></html>
