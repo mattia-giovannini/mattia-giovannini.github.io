@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Where a child looks</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Mattia Giovannini">
+<meta name="description" content="Can eye movements tell autistic children from other children? What 23 experiments on 99 children do and do not show.">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="canonical" href="https://mattia-giovannini.github.io/asd-eye-tracking/">
+<meta property="og:title" content="Can where a child looks tell us about autism?">
+<meta property="og:description" content="What 23 experiments on the eye movements of 99 children do and do not show.">
+<meta property="og:url" content="https://mattia-giovannini.github.io/asd-eye-tracking/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Gabarito:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--sun:light-dark(#ffc81f,#d9a200);--on-sun:#1b1a2b;--cloud:light-dark(#ffe38a,#e9bb35);--hill:light-dark(#1f3fc4,#1a2f8f);--hill2:light-dark(#4f6fe6,#2b47b8);
+--bg:light-dark(#fff,#17161d);--ink:light-dark(#1b1a2b,#f3f0e6);--soft:light-dark(#55536a,#bab6c6);--line:light-dark(#d9d7e2,#3d3a4b);
+--blue:light-dark(#1f3fc4,#8fa5ff);--red:#e2321f;--redtxt:light-dark(#c42413,#ff8a78);--band:light-dark(#1f3fc4,#1a2f8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,b.n{font-family:Gabarito,"Trebuchet MS",sans-serif;text-wrap:balance}
+h1{font-weight:800;font-size:clamp(36px,5.2vw,56px);line-height:1.02;letter-spacing:-.015em;margin:0 0 18px}
+h2{font-weight:800;font-size:clamp(29px,3.8vw,44px);line-height:1.06;letter-spacing:-.01em;margin:0 0 16px;max-width:21em}
+h3{font-weight:600;font-size:22px;line-height:1.2;margin:0 0 8px}
+p{margin:0 0 14px;max-width:64ch}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+section,footer{padding:clamp(44px,6vw,88px) max(5vw,18px)}
+.in{max-width:1180px;margin:auto}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,5vw,72px);align-items:start}
+.note{font-size:15px;color:var(--soft)}
+/* hero */
+.sun{background:var(--sun);color:var(--on-sun)}
+.sun :focus-visible{outline-color:var(--on-sun)}
+.hero{padding-top:18px;padding-bottom:0;position:relative;overflow:clip}
+nav{display:flex;flex-wrap:wrap;gap:0 22px;font-size:16px;margin-bottom:clamp(14px,3vw,38px)}
+nav a{display:inline-flex;align-items:center;min-height:44px}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,44px);align-items:end}
+.top>div{padding-bottom:9.5vw;position:relative;z-index:1}
+.top p{font-size:clamp(17px,1.6vw,20px);line-height:1.45}
+#scene{display:block;width:100%;height:auto;overflow:visible;position:relative}
+.ctl{background:var(--hill);color:#fff;margin:0 calc(-1*max(5vw,18px));padding:18px max(5vw,18px) 24px;position:relative}
+.ctl .in{display:grid;grid-template-columns:auto minmax(200px,1fr) auto;gap:14px 36px;align-items:center}
+.ctl :focus-visible,.blue :focus-visible{outline-color:#fff}
+.pick{display:flex;gap:6px;flex-wrap:wrap}
+button{font:700 16px/1 "Atkinson Hyperlegible",Verdana,sans-serif;min-height:44px;padding:0 18px;border-radius:99px;border:2px solid currentColor;background:none;color:inherit;cursor:pointer}
+button[aria-pressed=true],.pick button:hover,button.go{background:#ffc81f;color:#1b1a2b;border-color:#ffc81f}
+label{display:block;font-size:15px}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#ffc81f;background:none;cursor:pointer}
+.ctl p{margin:0;grid-column:1/-1;font-size:15px;max-width:96ch}
+output{font-weight:700}
+/* path */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin:34px 0 0;padding:0;list-style:none}
+.steps svg{width:100%;height:110px;display:block;margin-bottom:12px}
+b.n{display:block;font-weight:800;font-size:clamp(28px,3.2vw,40px);line-height:1.05;margin-bottom:6px}
+.steps p{font-size:16px}
+/* kids */
+.eyes{display:grid;gap:26px;margin:8px 0 18px}
+.eyes svg{width:100%;height:auto;display:block}
+.eyes span{display:block;font-weight:700;margin-bottom:6px}
+/* charts */
+.ch{margin:28px 0 0}
+.grp{font:600 20px/1.2 Gabarito,"Trebuchet MS",sans-serif;margin:26px 0 6px;display:flex;gap:10px;align-items:center}
+.row{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr) 62px;gap:0 20px;align-items:center;padding:7px 0}
+.row>span{font-size:16px;line-height:1.3}.row>span small{display:block;color:var(--soft);font-size:14px}
+.row>strong{font:600 22px/1 Gabarito,sans-serif;text-align:right}
+.tr{position:relative;height:40px}
+.tr i{position:absolute;display:block}
+.tr .ci{height:8px;top:16px;border-radius:9px;background:var(--blue);opacity:.32}
+.tr .pt{width:20px;height:20px;top:10px;margin-left:-10px;border-radius:50%;background:var(--blue);border:3px solid var(--blue)}
+.open .pt,i.k.open{background:var(--bg)}
+.tr .base{top:-7px;bottom:-7px;border-left:2px dashed var(--redtxt)}
+.tr .half{top:-7px;bottom:-7px;border-left:2px solid var(--line)}
+i.k{width:18px;height:18px;border-radius:50%;border:3px solid var(--blue);background:var(--blue);flex:none}
+.ax{height:46px}.ax b{position:absolute;transform:translateX(-50%);font-size:14px;font-weight:400;line-height:1.2;color:var(--soft);text-align:center;width:84px}
+.ax b.t{color:var(--redtxt);font-weight:700}
+.gap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:26px}
+.cols{height:210px;display:flex;gap:10px;align-items:flex-end;margin-bottom:12px;border-bottom:2px solid currentColor}
+.cols div{flex:1;border-radius:6px 6px 0 0;display:flex;justify-content:center;padding-top:8px;font:600 21px/1 Gabarito,sans-serif}
+.cols .in1{border:3px solid #fff;border-bottom:0}.cols .out1{background:#ffc81f;color:#1b1a2b}
+.key{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:16px;margin:22px 0 0}
+.key span{display:flex;gap:9px;align-items:center}.key i{width:18px;height:18px;border-radius:4px;flex:none}
+.blue{background:var(--band);color:#fff}.blue .note{color:#dbe2ff}
+/* game */
+#hist{width:100%;height:300px;display:block}
+.play{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:end;margin-bottom:12px}
+#fly{font-size:19px;min-height:3.1em;margin-top:12px}
+.sun button.go{background:#1b1a2b;color:#fff;border-color:#1b1a2b}#luck input{accent-color:#1b1a2b}
+.sun svg text{fill:#1b1a2b}
+/* holds */
+dl{margin:26px 0 0;display:grid;gap:0}
+dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:4px 40px;padding:18px 0;border-top:1px solid var(--line)}
+dt{font:600 21px/1.25 Gabarito,"Trebuchet MS",sans-serif}dd{margin:0;max-width:62ch}
+.dots{width:100%;height:auto;display:block;margin:4px 0 8px}
+ol.log{columns:3 300px;column-gap:44px;margin:26px 0 0;padding:0 0 0 1.7em;font-size:16px;line-height:1.45}
+ol.log li{break-inside:avoid;padding:0 0 12px 4px}ol.log li::marker{font-family:Gabarito,sans-serif;font-weight:800;color:var(--blue)}
+footer h2{font-size:clamp(27px,3.2vw,38px)}
+@media(min-width:1400px){.top>div{padding-bottom:125px}}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.top>div{padding-bottom:0}.steps,.gap{grid-template-columns:repeat(2,minmax(0,1fr))}.ctl .in{grid-template-columns:minmax(0,1fr) auto}.ctl .pick{grid-column:1/-1}}
+@media(max-width:640px){.two,dl div{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:9px 0}.row .tr{grid-column:1/-1;grid-row:2}.row .tr .base,.row .tr .half{top:5px}.row.x>span,.row.x>strong{display:none}.cols{height:160px}.pick button{padding:0 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+
+<section class="hero sun"><div class="in">
+<nav aria-label="Sections"><a href="#method">How it works</a><a href="#scores">The scores</a><a href="#luck">Luck or skill</a><a href="#holds">What holds</a><a href="#log">All 23 experiments</a></nav>
+<div class="top"><div>
+<h1>Can where a child looks tell us about autism?</h1>
+<p>A little. From eye movements alone, a computer model sorts 99 children into the right one of two groups, autistic or not, about three times in four.</p>
+<p>Twenty-three experiments tried to do better. None showed a gain we can trust, and the reason why is the most useful finding.</p>
+<p style="font-size:16px">By Mattia Giovannini</p>
+</div>
+<svg id="scene" viewBox="0 0 1200 800" role="img" aria-label="A drawing with a made-up gaze path over it: circles where the eye rests, lines where it jumps"></svg>
+</div></div>
+<div class="ctl"><div class="in">
+<div class="pick" role="group" aria-label="Picture to look at"><button data-s="kite" aria-pressed="true">Kite</button><button data-s="face" aria-pressed="false">Face</button><button data-s="avatar" aria-pressed="false">Avatar</button></div>
+<label for="thr">How still counts as a rest: within <output id="thrv">250</output> px<input id="thr" type="range" min="60" max="400" step="10" value="250"></label>
+<button id="replay">Replay the gaze</button>
+<p><output id="read"></output> The path is invented and the pictures were drawn for this page. The rule that finds the rests is the one used in the study.</p>
+</div></div></section>
+
+<section id="method"><div class="in">
+<h2>From a wandering eye to a yes or no</h2>
+<p>Each child watched up to 44 short stimuli showing faces, avatars and kites, some still and some moving. An eye tracker noted where they looked about 250 times a second.</p>
+<ol class="steps" id="steps"></ol>
+<p class="note" style="margin-top:22px">To test it fairly, the model learns from 98 children and is asked about the one left out. That is repeated until every child has had a turn.</p>
+</div></section>
+
+<section style="padding-top:0"><div class="in two">
+<div><h2>Autistic children rested their eyes fewer times, and more briefly</h2>
+<p>This is the difference the model leans on. It is a difference between groups: the two overlap a great deal, so it says little about any one child.</p>
+<p class="note">Medians over every child and stimulus, with rests found at 250 px. We have not yet checked how much age, sex or recording quality contribute.</p></div>
+<div class="eyes" id="eyes"></div>
+</div></section>
+
+<section id="scores" style="padding-top:0"><div class="in">
+<h2>The high scores faded once we tested them properly</h2>
+<p>Every model has settings to choose. If you choose them by checking which ones score best on these 99 children, the score flatters you. Choose them without the child being tested, and the advantage disappears.</p>
+<div class="ch" id="ci"></div>
+<p class="note" style="margin-top:18px">Dots show accuracy; bars show the 95% interval from resampling the children. With 99 children each bar spans 15 to 18 points, so differences of 3 to 5 points cannot be told apart. The original model is the one from the thesis this work began with. Guessing the larger group every time would score 51%.</p>
+</div></section>
+
+<section class="blue"><div class="in">
+<h2>The more settings we tried, the bigger the broken promise</h2>
+<p>Inside each test, the search picks the settings that look best on the other children. We compared the score it expected with the score it then got on the child left out.</p>
+<div class="key"><span><i style="border:3px solid #fff"></i>Score the search expected</span><span><i style="background:#ffc81f"></i>Score on the child left out</span></div>
+<div class="gap" id="gap"></div>
+<p class="note" style="margin-top:20px">The two 192-setting searches differ only in how the first-stage model was tuned: by whole children, or by single gaze points. The short list also repeated its internal check ten times instead of twice, so both changes may have helped.</p>
+</div></section>
+
+<section id="luck" class="sun"><div class="in two">
+<div><h2>Try it: pick a winner among coin flips</h2>
+<p>These models know nothing. Each one flips a coin for each of 99 children. Test enough of them and the best will look clever.</p>
+<p>Then give that winner 99 new children, and watch the cleverness go.</p>
+<p style="font-size:15px">This is a simulation, not study data. Its models are independent, while real settings resemble one another, so the real effect has a different size.</p></div>
+<div><div class="play"><label for="many">Models tried: <output id="manyv">192</output><input id="many" type="range" min="0" max="5" step="1" value="4"></label><button class="go" id="flip">Flip again</button></div>
+<svg id="hist" role="img" aria-label="Histogram of the scores of coin-flipping models"></svg>
+<p id="fly" aria-live="polite"></p></div>
+</div></section>
+
+<section id="holds"><div class="in">
+<h2>What holds, and what does not</h2>
+<div class="two" style="margin-top:28px">
+<div><h3>34 of 49 autistic children recognised</h3><svg class="dots" id="d1" role="img" aria-label="34 of 49 filled"></svg></div>
+<div><h3>41 of 50 other children recognised</h3><svg class="dots" id="d2" role="img" aria-label="41 of 50 filled"></svg></div>
+</div>
+<p class="note">Totals for the short-list model, the most stable of the fair tests. Dots are counts, not individual children in any order.</p>
+<dl>
+<div><dt>Gaze carries a real signal</dt><dd>The short-list model scores 76%, with an interval of 67% to 84%. That is well above the 51% you get from guessing.</dd></div>
+<div><dt>Our estimate is 74% to 77%</dt><dd>This is where the careful tests land. It is not entirely free of hindsight: the short list was drawn up after earlier experiments on the same children.</dd></div>
+<div><dt>No proven gain over the original model</dt><dd>The original scored 74%. In the full fair test the new model matched it, with a difference of 0.1 points and an interval from −7.3 to +7.3.</dd></div>
+<div><dt>The 80% scores are not the result</dt><dd>They come from settings chosen by looking at the same children. New random seeds do not fix that. Only new children can.</dd></div>
+<div><dt>This is not a diagnostic tool</dt><dd>It would miss about three autistic children in ten and flag about two in ten of the others. Diagnosis belongs to clinicians.</dd></div>
+<div><dt>The next step is more children</dt><dd>These 99 have been used for 23 experiments. Another round of tuning on them would teach us little; an independent group would settle the question.</dd></div>
+</dl></div></section>
+
+<section id="log" style="padding-top:0"><div class="in">
+<h2>All 23 experiments, including the ones that went nowhere</h2>
+<ol class="log" id="lg"></ol></div></section>
+
+<footer class="sun"><div class="in two">
+<div><h2>What this page leaves out, on purpose</h2><p>The participants are children. Everything here is a group total or average. There are no individual scores, recordings or codes, and the gaze path at the top belongs to nobody.</p></div>
+<div><h3>Method in brief</h3><p>Rests are found with the I-DT algorithm (Salvucci and Goldberg, 2000), minimum 80 ms. Per-stimulus nearest-neighbour models feed a gradient-boosting classifier together with the 20 or 50 rest features that best separate the training children. Testing is leave-one-child-out, averaged over 10 random seeds, or 30 for the 1,152-setting search.</p></div>
+<div><h3>Who did this</h3><p>Research by Mattia Giovannini. The first part, up to the thesis, was supervised by Prof. Gilles Venturini, Université de Tours. The later experiments were not part of that supervision.</p><p><a href="https://mattia-giovannini.github.io/">More work by Mattia Giovannini</a></p></div>
+</div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+/* ---------- illustrated scene (1920x1080 screen shown at 1200x675, offset down 40) ---------- */
+const K=.625,OY=40;
+const cloud=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="var(--cloud)"><path d="M-130 40a45 45 0 0 1 20-86 70 70 0 0 1 128-24 58 58 0 0 1 92 46 34 34 0 0 1 14 64z"/></g>`;
+const hills=`<path d="M-3000 800V700C-1800 560-900 760-300 700S500 610 800 690s500 40 900-30 1500 20 2600 40v100z" fill="var(--hill2)"/><path d="M-3000 802V760C-1700 690-700 790 0 752s700-40 1200 6 1500-40 3000 0v46z" fill="var(--hill)"/>`;
+const ART={
+kite:{back:cloud(200,150,1.05)+cloud(1010,470,1.25)+cloud(420,560,.7),
+ art:`<path d="M622 470C590 560 700 590 640 660S480 700 500 752" fill="none" stroke="#1b1a2b" stroke-width="3"/>
+ <g fill="var(--hill)"><path d="M606 520l-46-14 8 40zM612 520l44-20-2 42z"/><path d="M664 590l-40-24-4 42zM670 590l46-10-14 38z"/><path d="M596 676l-34-32-14 40zM602 674l46 6-26 30z"/></g>
+ <path d="M700 70L860 240 622 470 500 210z" fill="#e2321f"/><path d="M700 70L860 240 668 252z" fill="#ff6a4d"/><path d="M668 252L860 240 622 470z" fill="#b92212"/><path d="M700 70L668 252 500 210z" fill="#f5503a"/><path d="M500 210L860 240M700 70L622 470" stroke="#1b1a2b" stroke-width="5" fill="none"/>`,
+ t:[[250,820,.42],[960,400,.72],[1130,180,.38],[1290,340,.55],[1080,560,.5],[930,850,.34],[1070,980,.3],[930,620,.44],[420,240,.36],[1120,310,.62],[840,280,.4]]},
+face:{back:cloud(150,190,.95)+cloud(1060,240,1.05),
+ art:`<path d="M300 800C320 660 470 640 520 610h170c60 30 200 50 220 190z" fill="var(--hill)"/><path d="M530 520h150v110c-30 50-120 50-150 0z" fill="#c9805a"/>
+ <path d="M385 330C360 130 500 60 610 66s250 70 220 290c-6 90 20 170-20 210-70 30-340 40-400 0-40-60-20-130-25-236z" fill="#3a1f2b"/>
+ <path d="M440 300c0-120 80-170 166-170s164 60 164 175c0 150-70 265-165 265S440 450 440 300z" fill="#e8a079"/><path d="M606 130c86 0 164 60 164 175 0 150-70 265-165 265 60-60 100-160 90-260-6-80-40-140-89-180z" fill="#d68d67"/>
+ <path d="M436 300c10-110 90-130 160-150 60 40 130 50 178 130 0-110-70-168-168-168S430 190 436 300z" fill="#3a1f2b"/>
+ <g fill="#fff"><ellipse cx="530" cy="318" rx="38" ry="23"/><ellipse cx="682" cy="318" rx="38" ry="23"/></g><g fill="#1b1a2b"><circle cx="534" cy="318" r="17"/><circle cx="686" cy="318" r="17"/></g>
+ <path d="M488 276q42-26 84-4M642 272q42-22 84 4" stroke="#3a1f2b" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M606 330l-18 84q18 14 40 4" stroke="#a9603f" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M536 462q70 62 140 0-70-22-140 0z" fill="#b92212"/>`,
+ t:[[330,330,.3],[850,445,.66],[1090,445,.52],[970,570,.4],[925,700,.58],[765,350,.42],[1180,400,.4],[1290,180,.3],[1030,700,.46],[650,900,.34],[970,350,.52]]},
+avatar:{back:cloud(170,440,.95)+cloud(1060,170,1.05),
+ art:`<path d="M330 800l40-120 150-60h170l150 60 40 120z" fill="var(--hill)"/><path d="M604 640l-84-20-150 60-40 120h274z" fill="var(--hill2)"/><path d="M540 540h128v90l-64 40-64-40z" fill="#8e9adf"/>
+ <path d="M604 100L780 190l14 200-90 160H504l-90-160 14-200z" fill="#c4cdfb"/><path d="M604 100L780 190l14 200-90 160H604z" fill="#a3afee"/><path d="M604 100L780 190 604 230 428 190z" fill="#e2321f"/><path d="M604 100L780 190 604 230z" fill="#b92212"/><path d="M414 390l90 160h200l90-160-110 90H524z" fill="#8e9adf" opacity=".7"/>
+ <g fill="#fff"><path d="M484 290h84l-12 54h-60zM642 290h84l-12 54h-60z"/></g><g fill="#1b1a2b"><path d="M512 292h32v48h-32zM670 292h32v48h-32z"/></g><path d="M604 330l-22 80h44z" fill="#7b88d6"/><path d="M546 458h116l-22 32h-72z" fill="#1b1a2b"/>`,
+ t:[[380,250,.34],[845,445,.6],[1080,445,.44],[920,690,.7],[970,560,.36],[960,220,.5],[1400,420,.32],[1180,390,.42],[755,390,.38],[1030,700,.6],[980,900,.36]]}};
+function trace(s){const r=rng(s.length*97+5),g=()=>(r()+r()+r()+r()-2)*1.7,o=[];let t=0;const T=ART[s].t;
+ T.forEach(([x,y,d],i)=>{let dx=0,dy=0;for(let n=0;n<d*250;n++){dx+=g()*2.2-dx*.03;dy+=g()*2.2-dy*.03;o.push([x+dx+g()*5,y+dy+g()*5,t]);t+=.004}
+  if(T[i+1]){const[a,b]=T[i+1],m=10;for(let n=1;n<=m;n++){const u=n/(m+1),e=u*u*(3-2*u);o.push([x+(a-x)*e,y+(b-y)*e+Math.sin(u*3.14)*14,t]);t+=.004}}});return o}
+/* I-DT, same rule as the study: spread in x plus spread in y stays under the threshold for at least 80 ms */
+function idt(p,th){const f=[];let i=0;while(i<p.length){let j=i,a=1/0,b=-1/0,c=1/0,d=-1/0,sx=0,sy=0;
+ while(j<p.length){const[x,y]=p[j],a2=Math.min(a,x),b2=Math.max(b,x),c2=Math.min(c,y),d2=Math.max(d,y);if(b2-a2+d2-c2>th)break;a=a2;b=b2;c=c2;d=d2;sx+=x;sy+=y;j++}
+ const du=j-1>i?p[j-1][2]-p[i][2]:0;if(du>=.08){f.push({x:sx/(j-i),y:sy/(j-i),t:p[i][2],d:du});i=j}else i++}return f}
+let cur='kite',pts=trace(cur),fx=[],raf=0;
+const X=x=>(x*K).toFixed(1),Y=y=>(y*K+OY).toFixed(1);
+function scene(){const A=ART[cur];fx=idt(pts,+$('thr').value);$('thrv').value=$('thr').value;
+ const inFront=cur=='kite';
+ $('scene').innerHTML=A.back+(inFront?hills+A.art:A.art+`<path d="M-3000 802V776C-1700 740-700 796 0 776s700-20 1200 4 1500-20 3000 0v24z" fill="var(--hill)"/>`)+
+ `<polyline points="${pts.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="#1b1a2b" stroke-width="2.5" stroke-linejoin="round"/>`+
+ fx.map((f,i)=>{const r=13+27*Math.sqrt(f.d);return`<g class="fx"><circle cx="${X(f.x)}" cy="${Y(f.y)}" r="${r.toFixed(1)}" fill="#fff" fill-opacity=".82" stroke="#1b1a2b" stroke-width="4"/><text x="${X(f.x)}" y="${Y(f.y)}" dy=".35em" text-anchor="middle" font-family="Gabarito,sans-serif" font-weight="800" font-size="24" fill="#1b1a2b">${i+1}</text></g>`}).join('')+
+ `<circle id="eye" opacity="0" r="15" fill="#e2321f" stroke="#fff" stroke-width="5" cx="${X(pts.at(-1)[0])}" cy="${Y(pts.at(-1)[1])}"/>`;
+ const m=fx.map(f=>f.d).sort((a,b)=>a-b),md=m.length?(m[(m.length-1)>>1]+m[m.length>>1])/2:0;
+ $('read').value=`${fx.length} rests found, typically ${md.toFixed(2)} s long.`}
+function play(){cancelAnimationFrame(raf);const g=[...document.querySelectorAll('.fx')],e=$('eye');if(still)return;const t0=performance.now(),end=pts.at(-1)[2];
+ g.forEach(n=>n.style.opacity=.12);e.setAttribute('opacity',1);
+ const step=n=>{const t=Math.min((n-t0)/1000,end),p=pts[Math.min(pts.length-1,Math.max(0,Math.floor(t/.004)))];e.setAttribute('cx',X(p[0]));e.setAttribute('cy',Y(p[1]));fx.forEach((f,i)=>{if(t>=f.t)g[i].style.opacity=1});if(t<end)raf=requestAnimationFrame(step);else{g.forEach(n=>n.style.opacity=1);e.setAttribute('opacity',0)}};raf=requestAnimationFrame(step)}
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{cancelAnimationFrame(raf);cur=b.dataset.s;pts=trace(cur);document.querySelectorAll('[data-s]').forEach(c=>c.setAttribute('aria-pressed',c==b));scene()});
+$('thr').oninput=()=>{cancelAnimationFrame(raf);scene()};$('replay').onclick=play;if(still)$('replay').hidden=true;scene();
+/* ---------- steps ---------- */
+const r1=rng(8),B='var(--blue)',V=s=>`<svg viewBox="0 0 220 110" preserveAspectRatio="xMinYMid meet" aria-hidden="true">${s}</svg>`;
+const blob=(x,y,n,s)=>Array.from({length:n},()=>`<circle cx="${(x+(r1()+r1()-1)*s).toFixed(1)}" cy="${(y+(r1()+r1()-1)*s).toFixed(1)}" r="2.4"/>`).join('');
+$('steps').innerHTML=[
+[V(`<g fill="${B}">${blob(40,40,45,26)+blob(115,75,60,30)+blob(185,32,40,24)}</g>`),'2.37 million','gaze points recorded across 3,945 viewings.'],
+[V(`<path d="M40 40L115 75 185 32" stroke="${B}" stroke-width="4" fill="none"/><g fill="${B}"><circle cx="40" cy="40" r="22"/><circle cx="115" cy="75" r="29"/><circle cx="185" cy="32" r="18"/></g>`),'27,870','moments of rest, called fixations. Between them the eye jumps.'],
+[V(`<g fill="${B}">${Array.from({length:60},(_,i)=>`<rect x="${i%12*17+2}" y="${(i/12|0)*20+7}" width="13" height="15" rx="3" opacity="${(.15+r1()*.85).toFixed(2)}"/>`).join('')}</g>`),'440 numbers','per child: nine on resting and jumping for each stimulus, plus one from a model of where points fall.'],
+[V(`<path d="M10 55H80L130 22H165M80 55L130 88H165" stroke="${B}" stroke-width="6" fill="none"/><circle cx="185" cy="22" r="17" fill="${B}"/><circle cx="185" cy="88" r="15" fill="none" stroke="${B}" stroke-width="5"/>`),'1 answer','autistic or not, compared with the group the child was in.']
+].map(([s,n,t])=>`<li>${s}<b class="n">${n}</b><p>${t}</p></li>`).join('');
+/* ---------- groups: circle area follows duration ---------- */
+const eyes=(l,n,d,f)=>{const R=34*Math.sqrt(d/.46);return`<div><span>${l}: ${n} rests of ${d.toFixed(2)} s</span><svg viewBox="0 0 640 76" role="img" aria-label="${n} circles">${n>1?`<path d="M38 38H${38+(n-1)*80}" stroke="${B}" stroke-width="4"/>`:''}${Array.from({length:n},(_,i)=>`<circle cx="${38+i*80}" cy="38" r="${R.toFixed(1)}" fill="${f?B:'var(--bg)'}" stroke="${B}" stroke-width="4"/>`).join('')}</svg></div>`};
+$('eyes').innerHTML=eyes('Autistic children',6,.40,1)+eyes('Other children',8,.46,0);
+/* ---------- scores ---------- */
+const L=45,H=92,px=v=>((v-L)/(H-L)*100).toFixed(2)+'%',half=50/99*100,TH=73.8;
+const lines=`<i class="half" style="left:${px(half)}"></i><i class="base" style="left:${px(TH)}"></i>`;
+const row=([n,s,a,lo,hi],o)=>`<div class="row ${o?'open':''}"><span>${n}<small>${s}</small></span><div class="tr">${lines}<i class="ci" style="left:${px(lo)};width:calc(${px(hi)} - ${px(lo)})"></i><i class="pt" style="left:${px(a)}"></i></div><strong>${Math.round(a)}%</strong></div>`;
+$('ci').innerHTML=`<div class="row x"><span></span><div class="tr ax"><b style="left:${px(half)}">Guessing 51%</b><b class="t" style="left:${px(TH)}">Original 74%</b></div><strong></strong></div>`+
+row(['Original thesis model','Gaze points only',73.8,66.1,81.1])+
+`<div class="grp"><i class="k open"></i>Settings picked on the same children</div>`+
+[['Rests only','Experiment 9',77.2,69.5,84.4],['Rests and points, tuned','Experiment 14',80.3,72.6,87.4],['Same settings, another library','Experiment 23a, XGBoost',80.8,72.7,88.9]].map(r=>row(r,1)).join('')+
+`<div class="grp"><i class="k"></i>Settings picked without the tested child</div>`+
+[['First fair test, 192 settings','Experiment 17',63.7,54.6,72.7],['Better tuning of the first stage','Experiment 20',73.9,65.4,81.9],['Wide search, 1,152 settings','Experiment 23b',62.0,52.7,71.0],['Short list, 16 settings','Experiment 23c',75.8,66.7,83.8]].map(r=>row(r)).join('');
+$('gap').innerHTML=[['16 settings','Short list. It did better than it expected.',72.3,75.8],['192 settings','Tuned by gaze points. 2 points lost.',75.6,73.9],['192 settings','Tuned by whole children. 11 points lost.',75.0,63.7],['1,152 settings','Wide search. 15 points lost.',77.4,62.0]]
+.map(([n,t,a,b])=>`<div><div class="cols"><div class="in1" style="height:${a}%">${Math.round(a)}%</div><div class="out1" style="height:${b}%">${Math.round(b)}%</div></div><h3>${n}</h3><p style="font-size:16px">${t}</p></div>`).join('');
+/* ---------- coin flips ---------- */
+const NS=[1,4,16,48,192,1152];let seed=11,sim;
+const coin=r=>{let k=0;for(let i=0;i<99;i++)k+=r()<.5;return k};
+function flip(){const r=rng(seed*7919),n=NS[$('many').value],s=Array.from({length:n},()=>coin(r));sim={n,s,best:Math.max(...s),again:coin(r)};hist()}
+function hist(){const{n,s,best,again}=sim,W=$('hist').clientWidth||500,Hh=300,lo=30,hi=70,b=Hh-34,c={};s.forEach(v=>c[v]=(c[v]||0)+1);const mx=Math.max(4,...Object.values(c)),x=v=>(v-lo)/(hi-lo+1)*W,w=W/(hi-lo+1),pc=v=>Math.round(v/.99)+'%';
+ const lab=(v,t,y)=>{const X0=x(v)+w/2,e=X0>W-110?'end':X0<110?'start':'middle';return`<text x="${X0}" y="${y}" text-anchor="${e}" font-size="16" font-weight="700">${t}</text>`};
+ let o='';for(const v in c){const h=c[v]/mx*(b-84);o+=`<rect x="${x(+v)+1}" y="${b-h}" width="${w-2}" height="${h}" rx="3" fill="${+v==best?'#c42413':'#1b1a2b'}"/>`}
+ const bh=c[best]/mx*(b-84);
+ o+=`<path d="M0 ${b}H${W}" stroke="#1b1a2b" stroke-width="2"/>`+[30,40,50,60,70].map(p=>`<text x="${x(p*.99)+w/2}" y="${b+24}" text-anchor="${p==30?'start':p==70?'end':'middle'}" font-size="15">${p}%</text>`).join('');
+ o+=`<path d="M${x(best)+w/2} 28V${b-bh-5}" stroke="#c42413" stroke-width="2"/>`+lab(best,'Best: '+pc(best),20);
+ $('hist').setAttribute('viewBox',`0 0 ${W} ${Hh}`);$('hist').innerHTML=o;$('manyv').value=n.toLocaleString('en');
+ $('fly').innerHTML=(n>1?`The best of ${n.toLocaleString('en')} coin flippers scored <strong>${pc(best)}</strong>.`:`This coin flipper scored <strong>${pc(best)}</strong>.`)+` On 99 new children it scored <strong>${pc(again)}</strong>.`}
+$('many').oninput=flip;$('flip').onclick=()=>{seed++;flip()};flip();
+const ro=new ResizeObserver(hist);ro.observe($('hist'));
+/* ---------- counts ---------- */
+const dots=(id,n,k)=>{$(id).setAttribute('viewBox','0 0 520 160');$(id).innerHTML=Array.from({length:n},(_,i)=>`<circle cx="${i%17*30+17}" cy="${(i/17|0)*48+28}" r="11" fill="${i<k?B:'none'}" stroke="${B}" stroke-width="3"/>`).join('')};
+dots('d1',49,34);dots('d2',50,41);
+$('lg').innerHTML=['A faster version of the original model cost two correct answers in one run.','Changing only the random seed moved the score by 9 points.','Tuning the final classifier did not help.','Describing rests instead of raw points came close, at a fraction of the computing time.','Adjusting how rests are found recovered a little.','The faster version turned out as good as the original. The earlier gap was noise.','Choosing features while seeing the test child added 2 to 3 points that were not real.','The thesis defined no regions such as eyes or mouth to compare against.','A new setting for rests reached 77%, chosen on the same children.','More trees made results slightly steadier, not better.','Filtering the point-based features did not help.','A promising setting vanished when checked with new seeds.','Switching to gradient boosting made the two kinds of feature work together.','Tuning it gave the 80% that looked like a breakthrough.','Treating the child as the unit made the margins about five times wider.','A small leak between the two stages was measured. It did not explain the gains.','Choosing every setting fairly dropped the score to 64%.','Two other ways to tune the first stage reached 71% and 75%.','Tuning it by single gaze points worked best, at 77% with the other settings fixed.','The full fair test with that rule gave 74%, the same as the original.','540 repeated selections showed 2 to 4 points of spread from the choice alone.','Copying the thesis rule exactly gave 76%, and did not explain its luckiest settings.','A wide search fell to 62%. A short list held at 76%.'].map(t=>`<li>${t}</li>`).join('');
+}</script></body></html>

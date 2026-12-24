@@ -17,7 +17,7 @@ const projects = [
     description:
       'Machine-learning pipeline for ASD classification from eye-tracking data: careful feature handling, model comparison, reproducible analysis. Subject of my BSc thesis.',
     tags: ['python', 'scikit-learn', 'eye-tracking', 'research'],
-    href: 'https://github.com/frigori/ASD-Classification-With-ET-Data',
+    href: '/asd-eye-tracking/',
   },
   {
     path: 'genai-procurement/',
